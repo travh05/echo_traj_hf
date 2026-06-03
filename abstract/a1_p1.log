@@ -1,0 +1,24 @@
+==============================================================================
+PROJECT 1  echo -> 1-yr incident HF
+FULL cohort: n=16356 patients | incident-HF events=1544 (9.44%) | cancer pts=5293 (events 494)
+
+[ITEM 2] COHORT SPLIT (patient-level 70/30, seed 7; 1 row/patient):
+  TRAIN n=11450 patients | events=1042 (9.10%)
+  TEST  n=4906 patients | events=502 (10.23%)
+  => held-out test is 4906 patients, NOT ~100. (Held-out fraction = 30% of unique patients.)
+
+[ITEM 1 & 6] HELD-OUT TEST C-index (model locked on train) + 95% bootstrap CI (x1000, resampling 4906 test patients, 502 events):
+  lvef_only                    C=0.5953  95% CI [0.5685, 0.6214]   (test n=4906, events=502)
+  clinical_age_sex_cancer      C=0.6276  95% CI [0.6004, 0.6538]   (test n=4906, events=502)
+  echo_full(clinical+echo2)    C=0.7313  95% CI [0.7079, 0.7526]   (test n=4906, events=502)
+
+  KEY COMPARISONS (paired bootstrap on same resampled patients):
+  d(echo_full  -  LVEF-alone) = +0.1360  95% CI [+0.1075, +0.1602]  (P(d>0)=1.000)
+  d(echo_full  -  clinical(age/sex/cancer)) = +0.1038  95% CI [+0.0773, +0.1287]  (P(d>0)=1.000)
+
+[CONTEXT] repeated 5-fold CV C-index on FULL cohort (the currently-quoted method), per-repeat mean +/- SD (10 repeats):
+  lvef_only                    CV C=0.5859 +/- 0.0001  (n=16356, events=1544)
+  clinical_age_sex_cancer      CV C=0.6058 +/- 0.0004  (n=16356, events=1544)
+  echo_full(clinical+echo2)    CV C=0.7116 +/- 0.0006  (n=16356, events=1544)
+
+DONE a1_p1.

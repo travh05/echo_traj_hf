@@ -1,0 +1,59 @@
+============================================================================================
+COHORT POPULATION VERIFICATION (read-only) -- n=16356 patients (1 index echo each)
+============================================================================================
+
+[1] WHERE THE ECHOES COME FROM (PhysioNet MIMIC-IV-ECHO v1.0 documentation):
+    Quote: echocardiograms 'performed in the ICU and ED as well as studies obtained outside
+    these settings'; records are 'matched to the MIMIC-IV Clinical Database', which is
+    'composed solely of ED and ICU data'. Single center: Beth Israel Deaconess Medical Center
+    (BIDMC), Boston; clinically-indicated transthoracic echos; structured measurements 2008-2022.
+    => The underlying MIMIC-IV population is ANCHORED to ED-or-ICU encounters (not community/ambulatory).
+
+[2] WHERE MY PATIENTS ACTUALLY ARE (linked via hosp/ + icu/ modules):
+    Ever had an ICU stay (in icu/icustays.csv): 9463 (57.9%)
+    Index echo fell within a hospital admission (hosp/admissions): 8353 (51.1%)
+    Index-echo CARE SETTING at echo time (priority ICU>ED>ward>outside):
+        ICU                               : 2594 (15.9%)
+        ED                                : 361 (2.2%)
+        Ward / inpatient (non-ICU)        : 5563 (34.0%)
+        Outside any recorded admission    : 7838 (47.9%)
+    Method: ICU = icu/icustays interval contains echo time; ED = admission ED-registration
+    window OR transfers careunit 'Emergency'; ward = within an admission but not ICU/ED;
+    outside = echo time not inside any recorded admission/transfer (the 'not associated with a
+    clinical database visit' echoes the docs mention).
+
+[3] OUTCOME ASCERTAINMENT:
+    HF outcome (ICD I50.x / 428.x) was drawn from the HOSPITAL-WIDE module hosp/diagnoses_icd.csv.gz
+    joined to hosp/admissions.csv.gz admit times (build_cohort.py); death from hosp/patients.dod.
+    => HF outcomes are hospital-wide admission diagnoses, NOT ICU-specific.
+
+[4] BASELINE CHARACTERISTICS:
+    median age = 64 y  (IQR 53-74)
+    male = 8546 (52.2%)
+    ever ICU stay = 9463 (57.9%)
+    1-year all-cause mortality after index echo = 2747 (16.8%)
+    in-hospital mortality (among the 8353 with echo during an admission) = 710 (8.5%)
+    incident-HF events (1 yr) = 1544 (9.4%)  [the modeled outcome]
+
+============================================================================================
+VERDICT (one sentence):
+  Echoes were performed across a hospital-wide MIMIC-IV (BIDMC) population that is anchored to
+  ED/ICU encounters: at the index echo 16% of patients were in an ICU, 2% in the ED,
+  34% on a non-ICU ward/inpatient, and 48% had the echo outside any recorded admission;
+  58% had an ICU stay at some point; HF outcomes were ascertained from hospital-wide
+  admission diagnoses (hosp/diagnoses_icd I50.x), not ICU-specific.
+============================================================================================
+
+[appendix] transfers careunit AT echo time (top 12; None = no transfer interval covers the echo):
+    None                                         7876 (48.2%)
+    Medicine                                     1330 (8.1%)
+    Medical Intensive Care Unit (MICU)           685 (4.2%)
+    Medicine/Cardiology                          681 (4.2%)
+    Hematology/Oncology                          586 (3.6%)
+    Neurology                                    441 (2.7%)
+    Transplant                                   427 (2.6%)
+    Medical/Surgical Intensive Care Unit (MICU/SICU) 427 (2.6%)
+    Hematology/Oncology Intermediate             420 (2.6%)
+    Med/Surg                                     354 (2.2%)
+    Surgical Intensive Care Unit (SICU)          354 (2.2%)
+    Coronary Care Unit (CCU)                     353 (2.2%)

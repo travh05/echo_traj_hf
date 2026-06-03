@@ -1,0 +1,26 @@
+============================================================
+(1) CALIBRATION (held-out, standard definition)
+  C-index 0.717 | calibration slope (Cox coef of raw LP) = 1.26 (ideal 1.0)
+  Brier@1yr 0.652 (lower better; prevalence-naive ref = p(1-p))
+
+(2) TOP FEATURES (full-data Cox, standardized HR per 1 SD):
+  e2_lvef            HR=0.76 z=-14.4 p=8.2e-47
+  age                HR=1.23 z=+9.1 p=8.3e-20
+  e2_resting_hr      HR=1.17 z=+7.5 p=6.5e-14
+  e2_mv_peak_e       HR=1.14 z=+6.8 p=1.2e-11
+  e2_septal_thickness HR=1.15 z=+6.7 p=2.0e-11
+  e2_av_pk_vel       HR=1.13 z=+6.4 p=2.0e-10
+  e2_lvedd           HR=1.06 z=+4.6 p=3.8e-06
+  e2_phtn_severity   HR=1.09 z=+4.3 p=1.7e-05
+  e2_mitral_regurg   HR=1.08 z=+4.0 p=5.8e-05
+  e2_resting_dbp     HR=0.92 z=-3.8 p=1.2e-04
+  (HR>1 raises HF hazard per +1 SD)
+
+(3) SUBGROUP C-index (echo-2 snapshot, cv):
+  age<70     n=10526 ev=759 C=0.698
+  age>=70    n=5830 ev=785 C=0.699
+  male       n=8546 ev=813 C=0.714
+  female     n=7810 ev=731 C=0.718
+  EF>=50     n=11638 ev=891 C=0.693
+  EF<50      n=1285 ev=325 C=0.660
+Done.

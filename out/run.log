@@ -1,0 +1,52 @@
+
+### FULL cohort (incident HF, 1yr): n=16356 | events 1544 (0.094)
+  clinical         C-index=0.606 +/- 0.000
+  echo2_snapshot   C-index=0.712 +/- 0.001
+  trajectory       C-index=0.710 +/- 0.001
+  trajectory - echo2_snapshot: mean dC=-0.001, wins=0/10, p=0.001953  <0.03
+  echo2_snapshot - clinical: mean dC=+0.106, wins=10/10, p=0.001953  >=0.03 GATE PASSED
+  trajectory - clinical: mean dC=+0.105, wins=10/10, p=0.001953  >=0.03 GATE PASSED
+
+### CANCER subgroup (pre-registered): n=5293 | events 494 (0.093)
+  clinical         C-index=nan +/- nan
+  echo2_snapshot   C-index=nan +/- nan
+  trajectory       C-index=nan +/- nan
+  trajectory - echo2_snapshot: mean dC=+nan, wins=0/0, p=nan  <0.03
+  echo2_snapshot - clinical: mean dC=+nan, wins=0/0, p=nan  <0.03
+  trajectory - clinical: mean dC=+nan, wins=0/0, p=nan  <0.03
+
+### SENSITIVITY: echo-2 LVEF>=50 (no overt dysfunction at index): n=11638 | events 891 (0.077)
+  clinical         C-index=0.613 +/- 0.001
+  echo2_snapshot   C-index=0.693 +/- 0.001
+  trajectory       C-index=0.692 +/- 0.001
+  trajectory - echo2_snapshot: mean dC=-0.001, wins=1/10, p=0.003906  <0.03
+  echo2_snapshot - clinical: mean dC=+0.080, wins=10/10, p=0.001953  >=0.03 GATE PASSED
+  trajectory - clinical: mean dC=+0.079, wins=10/10, p=0.001953  >=0.03 GATE PASSED
+
+GATE: trajectory must beat echo2_snapshot by >=0.03 C-index. Done.
+
+### FULL cohort (incident HF, 1yr): n=16356 | events 1544 (0.094)
+  clinical         C-index=0.606 +/- 0.000
+  echo2_snapshot   C-index=0.712 +/- 0.001
+  trajectory       C-index=0.710 +/- 0.001
+  trajectory - echo2_snapshot: mean dC=-0.001, wins=0/10, p=0.001953  <0.03
+  echo2_snapshot - clinical: mean dC=+0.106, wins=10/10, p=0.001953  >=0.03 GATE PASSED
+  trajectory - clinical: mean dC=+0.105, wins=10/10, p=0.001953  >=0.03 GATE PASSED
+
+### CANCER subgroup (pre-registered): n=5293 | events 494 (0.093)
+  clinical         C-index=0.597 +/- 0.002
+  echo2_snapshot   C-index=0.693 +/- 0.002
+  trajectory       C-index=0.685 +/- 0.003
+  trajectory - echo2_snapshot: mean dC=-0.007, wins=0/10, p=0.001953  <0.03
+  echo2_snapshot - clinical: mean dC=+0.096, wins=10/10, p=0.001953  >=0.03 GATE PASSED
+  trajectory - clinical: mean dC=+0.089, wins=10/10, p=0.001953  >=0.03 GATE PASSED
+
+### SENSITIVITY: echo-2 LVEF>=50 (no overt dysfunction at index): n=11638 | events 891 (0.077)
+  clinical         C-index=0.613 +/- 0.001
+  echo2_snapshot   C-index=0.693 +/- 0.001
+  trajectory       C-index=0.692 +/- 0.001
+  trajectory - echo2_snapshot: mean dC=-0.001, wins=1/10, p=0.003906  <0.03
+  echo2_snapshot - clinical: mean dC=+0.080, wins=10/10, p=0.001953  >=0.03 GATE PASSED
+  trajectory - clinical: mean dC=+0.079, wins=10/10, p=0.001953  >=0.03 GATE PASSED
+
+GATE: trajectory must beat echo2_snapshot by >=0.03 C-index. Done.

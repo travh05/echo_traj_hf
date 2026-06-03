@@ -1,0 +1,35 @@
+# === PhysioNet/MIMIC DUA: NEVER commit patient-derived data ===
+*.csv
+*.npz
+*.npy
+*.mat
+*.parquet
+*.feather
+*.arrow
+*.pkl
+*.h5
+*.hdf5
+*.dat
+*.hea
+*.gz
+*.xlsx
+*.xls
+*.numbers
+data/
+wf_keys.txt
+# === model weights / checkpoints (large + third-party) ===
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+ckpts/
+# === cloned third-party repos ===
+echoingecg_repo/
+fairseq-signals/
+# === python env / caches ===
+.venv/
+venv/
+__pycache__/
+*.pyc
+.DS_Store
+.ipynb_checkpoints/

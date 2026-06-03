@@ -1,0 +1,112 @@
+============================================================================
+AHA ABSTRACT - VERIFIED NUMBERS (MIMIC-IV, public data)   generated 2026-06-02
+Every value below is a held-out or cross-validated estimate computed this run.
+n = patients (1 row/patient); events = outcome count. CIs = 1000x patient bootstrap.
+============================================================================
+
+PROJECT 1 - baseline echo -> 1-year INCIDENT HF (Cox model)
+----------------------------------------------------------------------------
+COHORT (full):            n = 16,356 patients | incident-HF events = 1,544 (9.44%)
+                          cancer subgroup     = 5,293 patients (events 494)
+
+[ITEM 2] SPLIT (patient-level 70/30, seed 7; model locked on train, scored once on test):
+   TRAIN  n = 11,450 | events = 1,042 (9.10%)
+   TEST   n =  4,906 | events =   502 (10.23%)
+   >> The held-out test is 4,906 patients, NOT ~100. (It is 30% of unique patients,
+      not a fixed 100-patient set, and it is a single locked split - not cross-validation.
+      The 0.71 you have been quoting is the repeated-CV number; the held-out is 0.731.)
+
+[ITEM 1 + 6] HELD-OUT TEST C-index (locked model) + 95% bootstrap CI   (test n=4,906, events=502):
+   LVEF alone .............. C = 0.5953  [0.5685, 0.6214]      <-- ITEM 6: real LVEF-alone, NOT 0.51
+   clinical (age/sex/cancer) C = 0.6276  [0.6004, 0.6538]
+   FULL echo model ......... C = 0.7313  [0.7079, 0.7526]      <-- headline
+   d(full echo - LVEF alone)   = +0.1360 [+0.1075, +0.1602]   P(d>0)=1.000   (CI excludes 0)
+   d(full echo - clinical)     = +0.1038 [+0.0773, +0.1287]   P(d>0)=1.000   (CI excludes 0)
+
+   [context] repeated 5-fold CV (full cohort, n=16,356/1,544) - the currently-quoted method:
+     LVEF alone CV C = 0.5859 +/- 0.0001 ; clinical CV C = 0.6058 +/- 0.0004 ;
+     FULL echo  CV C = 0.7116 +/- 0.0006   (= the 0.71 you have been quoting)
+
+[ITEM 3] HFpEF vs HFrEF (incident-HF cases with an echo LVEF within +/-30d of HF dx):
+   incident-HF cases ........................ 1,544
+   with an echo-LVEF in the +/-30d window ... 831 (53.8%)   [no echo in window 652; no echo 61]
+       HFpEF (LVEF>=50) = 540   (median LVEF at dx 60)
+       HFrEF (LVEF<50)  = 291   (median LVEF at dx 35)
+   Baseline-echo-model discrimination, cause-specific (OOF, full cohort n=16,356):
+       incident HFpEF .. C = 0.6728  [0.6511, 0.6942]   (540 events)
+       incident HFrEF .. C = 0.7996  [0.7716, 0.8302]   (291 events)   <-- model is MUCH better at HFrEF
+   (mean model risk: HFrEF cases 2.83 > HFpEF cases 1.63 > non-cases 1.30)
+
+[ITEM 4] add the pre-index structured ECG to the echo model (try to break 0.8):
+   subset with an ECG before index echo ..... 12,577 / 16,356 (76.9%) | events 1,218
+        (median ECG->echo gap 28 d; IQR 1-365)
+   held-out 70/30: train 8,804 (853 ev) / test 3,773 (365 ev)
+       echo only .. C = 0.7349  [0.7081, 0.7594]
+       echo + ECG . C = 0.7417  [0.7158, 0.7659]
+       d(echo+ECG - echo only) = +0.0068  [+0.0010, +0.0122]   P(d>0)=0.992
+   >> Adding ECG is a real but CLINICALLY NEGLIGIBLE +0.007; it does NOT approach 0.8.
+      (The path to ~0.8 is HFrEF stratification - see Item 3, HFrEF C=0.80 with echo alone.)
+
+PROJECT 2 - single ECG (+ prior echo LVEF) -> 1-year INCIDENT LVSD (echo LVEF<40), HGB model
+----------------------------------------------------------------------------
+COHORT (full):            n = 6,785 patients | incident-LVSD events = 517 (7.62%)
+
+[ITEM 1] SPLIT (patient-level 70/30, seed 7): train 4,750 (365 ev) / test 2,035 (152 ev)
+   HELD-OUT TEST AUROC (locked model) + 95% bootstrap CI   (test n=2,035, events=152):
+       prior LVEF alone ... AUROC = 0.6839  [0.6340, 0.7297]
+       single ECG + LVEF .. AUROC = 0.7347  [0.6886, 0.7820]
+       d(single-ECG+LVEF - prior-LVEF) = +0.0508 [+0.0153, +0.0920]  P(d>0)=0.994  (CI excludes 0)
+
+   [context] repeated 5-fold CV pooled-OOF (full cohort, n=6,785/517):
+       prior LVEF alone CV AUROC = 0.7077 +/- 0.0026
+       single ECG+LVEF  CV AUROC = 0.7491 +/- 0.0036
+   NOTE on the "0.756" you may have: that was the pooled-averaged-OOF variant; the recomputed
+   per-repeat CV is 0.749 and the clean LOCKED held-out is 0.735 [0.689, 0.782]. All ~0.74-0.76.
+   Recommend quoting the held-out 0.735 [0.689, 0.782] (or CV 0.749) - both defensible.
+
+[ECG-FM] pretrained foundation-model comparison (Abstract 2) - bootstrap CI on the ECG-FM model
+   itself (cached frozen embeddings, 768-d; same seed-7 split & patients as the structured model):
+   HELD-OUT (test n=2,035 / 152 events):
+       ECG-FM embedding + LVEF .. AUROC = 0.7395  [0.6946, 0.7822]
+       prior LVEF alone ......... AUROC = 0.6838  [0.6338, 0.7296]
+       d(ECG-FM+LVEF - LVEF)        = +0.0557 [+0.0085, +0.1007]  P(d>0)=0.983  (beats LVEF alone)
+       structured single-ECG+LVEF (same patients) = 0.7315
+       d(ECG-FM - structured)      = +0.0080 [-0.0299, +0.0476]  P=0.636  <-- CI INCLUDES 0:
+                                     ECG-FM and the simple intervals are STATISTICALLY INDISTINGUISHABLE
+   CV-pooled-OOF (the 0.743 headline): AUROC = 0.7572 [0.7327, 0.7796] (per-repeat mean 0.7429 +/- 0.0032)
+   >> Use: ECG-FM emb+LVEF = 0.740 [0.695, 0.782] held-out (or 0.757 [0.733, 0.780] CV). A 1.5M-ECG
+      foundation model does NOT beat structured intervals; the difference CI includes 0.
+
+[ITEM 5] cancer / chemotherapy drugs coded in the cancer subgroup (MIMIC-IV prescriptions)
+----------------------------------------------------------------------------
+   cancer-subgroup patients = 5,293 ; 2,044,566 prescription rows scanned (of 20.3M)
+   distinct drug names = 3,856 ; flagged antineoplastic/chemo-related = 347
+   patients on >=1 antineoplastic = 1,974
+   Top CYTOTOXIC (distinct patients): cyclophosphamide 793, doxorubicin 624, etoposide 560,
+     cytarabine 496, vincristine 494, methotrexate 478, melphalan 273, hydroxyurea 260,
+     fludarabine 253, carboplatin 229, ifosfamide 187, daunorubicin 185, cisplatin 118, paclitaxel 112
+   CARDIOTOXIC anthracyclines/anthracenedione: doxorubicin 624, daunorubicin 185, idarubicin 95,
+     mitoxantrone 90, epirubicin 2  | HER2 trastuzumab 26 | cardioprotectant dexrazoxane 2
+   Top TARGETED/IMMUNO: rituximab 371, bortezomib 167, venetoclax 106, tretinoin(ATRA) 90,
+     lenalidomide 61, ruxolitinib 50, ibrutinib 42, dasatinib 39, imatinib 32
+   Top HORMONAL: octreotide 387*, anastrozole 100, megestrol 98*, letrozole 86, leuprolide 68, tamoxifen 47
+   SUPPORTIVE (chemo-associated, not chemo): filgrastim/G-CSF 1257, mesna 488, leucovorin 250, rasburicase 160
+   * octreotide / megestrol are often used for non-oncologic symptom control - interpret with care.
+   >> troponin / BNP / NT-proBNP are LAB markers (labevents), NOT drugs - they correctly do not appear here.
+   FILES: cancer_subgroup_chemo_by_generic.csv (clean, generic-level),
+          cancer_subgroup_chemo_drugs.csv (per-formulation, 347),
+          cancer_subgroup_all_drugs.csv (all 3,856 drug strings).
+
+============================================================================
+FLAGS / CAVEATS (read before quoting)
+----------------------------------------------------------------------------
+1. P2 held-out CI is WIDE [0.689, 0.782] because the test set has only 152 events; the CV
+   estimate (0.749) is tighter. Both are honest; pick per your preference, state which.
+2. ITEM 3: only 53.8% of HF cases had an echo within +/-30d of dx, so the HFpEF/HFrEF split is
+   on that 831-case subset. HFpEF discrimination is modest (0.67); HFrEF is strong (0.80).
+   Forecasting incident HFpEF from a baseline echo is genuinely harder.
+3. ITEM 4: the +0.007 ECG gain, though its CI excludes 0, is clinically trivial. Do NOT frame
+   ECG as breaking 0.8. HFrEF subgroup (Item 3) is the legitimate ~0.80 story.
+4. All "n" are patient-level (1 echo-pair/patient for P1, 1 index ECG/patient for P2). Outcomes
+   are incident only (prevalent HF / pre-existing LVEF<40 excluded), 365-day horizon.
+============================================================================

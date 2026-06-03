@@ -1,0 +1,28 @@
+========================================================================================
+VERIFY: row-1 non-cancer held-out echo C-index CI (Chris query)
+========================================================================================
+
+[A] PRECISION DRIVERS (the key clarification):
+    held-out test = 1592 PATIENTS (1 index echo each) with 188 incident-HF EVENTS
+    -> it is 188 EVENTS in 1592 patients, NOT 188 patients. C-index precision tracks the 188 events.
+
+[B] echo model point C-index = 0.7542  (reproduces ROW1_OUTPATIENT.log 0.7542)
+
+[C] BOOTSTRAP STRESS-TEST (resampling unit = the 1592 test PATIENTS, recompute C each draw):
+    seed 0  | 1000x : 95% CI [0.7173, 0.7903]  width 0.0730  (valid draws 1000)
+    seed 1  | 1000x : 95% CI [0.7184, 0.7889]  width 0.0704  (valid draws 1000)
+    seed 42 | 1000x : 95% CI [0.7194, 0.7914]  width 0.0720  (valid draws 1000)
+    seed 7  | 1000x : 95% CI [0.7150, 0.7920]  width 0.0770  (valid draws 1000)
+    seed 0  | 5000x : 95% CI [0.7168, 0.7907]  width 0.0739  (valid draws 5000)
+
+[D] INDEPENDENT ANALYTIC COMPARATOR (Hanley-McNeil AUC SE on 188 events / 1404 non-events):
+    SE=0.0212 -> approx 95% CI [0.7126, 0.7958]  width 0.0832  (ignores censoring; ballpark only)
+    => bootstrap width is consistent with theory (slightly tighter, as expected vs the conservative H-M normal approx).
+       A 0.07-0.08-wide CI on ~188 events is statistically normal -- NOT implausibly narrow, NOT a bootstrap bug.
+
+[E] WHAT 'EXCLUDES ZERO' MEANS -- the DIFFERENCE CIs (two-sided 95% paired bootstrap):
+    d(echo - LVEF-alone) = +0.1414  two-sided 95% CI [+0.0992, +0.1837]  -> EXCLUDES 0 (P(d>0)=1.000)
+    d(echo - clinical(age/sex)) = +0.1520  two-sided 95% CI [+0.1036, +0.2017]  -> EXCLUDES 0 (P(d>0)=1.000)
+    => 'both CIs exclude zero' = the 95% CI of each DIFFERENCE (echo minus baseline) is entirely >0.
+       It does NOT mean the C-index excludes 0.5; it is a two-sided test that the echo BEATS each baseline.
+========================================================================================

@@ -1,0 +1,35 @@
+====================================================================================
+CANCER-TYPE breakdown -- ROW-1 outpatient cancer subgroup: n=2530 patients (250 HF events)
+====================================================================================
+  (reproduced from cohort.csv: outpatient classifier x cancer flag; matches 2,530: YES)
+
+  CATEGORY                                                     n     % of 2530
+  ------------------------------------------------------------------------
+  Hematologic                                              818    32.3%
+  Breast                                                   218     8.6%
+  Lung/thoracic                                            166     6.6%
+  Gastrointestinal                                         379    15.0%
+  Genitourinary                                            231     9.1%
+  Gynecologic                                               70     2.8%
+  Other/other solid                                        647    25.6%
+  No tumor-site code (chemo-encounter / Z51.11 only)         1     0.0%
+
+  Patients with cancer codes spanning >1 category (assigned to most-frequent): 929
+  Patients with a categorizable tumor-site code: 2529 ; flag-only (no site code): 1
+
+  MOST COMMON SPECIFIC CANCER CODES (by # of the 2530 patients with that 3-char ICD code):
+    C79   Secondary mets, other       407  (16.1%)
+    C78   Secondary resp/GI mets      373  (14.7%)
+    C77   Secondary lymph-node mets   283  (11.2%)
+    C50   Breast                      225  (8.9%)
+    197   Secondary mets              217  (8.6%)
+    202   Non-Hodgkin lymphoma        204  (8.1%)
+    198   (see ICD)                   194  (7.7%)
+    196   Secondary mets              193  (7.6%)
+    C83   Non-Hodgkin lymphoma        170  (6.7%)
+    C34   Lung (bronchus)             162  (6.4%)
+
+  NOTE: ICD-9 (numeric) and ICD-10 (C-prefix) codes both mapped via the same site categories;
+  secondary-metastasis / unknown-primary codes (C77-C80 / 196-199) fall under 'Other/other solid'
+  unless the patient also has a primary-site code (then assigned to the primary site).
+====================================================================================

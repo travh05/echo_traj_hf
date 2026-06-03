@@ -1,0 +1,48 @@
+============================================================================================
+ROW-1 (outpatient / index echo OUTSIDE any recorded inpatient admission) re-run -- ADDITIVE
+Group described as 'index echo outside any recorded inpatient admission (outpatient/pre-admission)'.
+============================================================================================
+
+[1] COHORT: row-1 (outside-any-admission) n=7838 (of 16356 full); matches the 7,838 setting-breakdown figure: YES
+    incident-HF events=880 (11.23%)  [full-cohort 1544/9.4%]
+    NON-CANCER: n=5308 | events=630 (11.87%)
+    CANCER    : n=2530 | events=250 (9.88%)
+
+[2] NON-CANCER DEVELOPMENT (seed-7 70/30): train n=3716 (442 ev) | test n=1592 (188 ev). Leakage: 0 cancer in dev.
+
+  [NON-CANCER held-out test]  n=1592 | events=188 (11.8%)
+    lvef_only            C=0.6128  95% CI [0.5704, 0.6543]
+    clinical_age_sex     C=0.6021  95% CI [0.5623, 0.6445]
+    echo_full_nocancer   C=0.7542  95% CI [0.7173, 0.7903]
+    d(echo - LVEF-alone) = +0.1414  95% CI [+0.0992, +0.1837]  (P(d>0)=1.000)
+    d(echo - clinical(age/sex)) = +0.1520  95% CI [+0.1036, +0.2017]  (P(d>0)=1.000)
+
+[3] CANCER TRANSFER (frozen non-cancer model applied to row-1 cancer subgroup):
+
+  [CANCER subgroup (transferred)]  n=2530 | events=250 (9.9%)
+    lvef_only            C=0.5897  95% CI [0.5514, 0.6265]
+    clinical_age_sex     C=0.6265  95% CI [0.5899, 0.6616]
+    echo_full_nocancer   C=0.7272  95% CI [0.6938, 0.7564]
+    d(echo - LVEF-alone) = +0.1375  95% CI [+0.0940, +0.1807]  (P(d>0)=1.000)
+    d(echo - clinical(age/sex)) = +0.1007  95% CI [+0.0612, +0.1381]  (P(d>0)=1.000)
+
+[4] HFpEF vs HFrEF within ROW-1 (cause-specific OOF, echo model w/o cancer):
+    row-1 incident-HF cases=880 | with echo-LVEF +/-30d: HFpEF=253, HFrEF=159, unclassified=468
+    incident HFpEF: C=0.7145  95% CI [0.6819, 0.7498]  (events=253)
+    incident HFrEF: C=0.8365  95% CI [0.7964, 0.8721]  (events=159)
+
+[5] FORECASTING (blanking-90, HF emerges >=3 mo after echo) within ROW-1, OOF echo model:
+    blanking-90: n=6720 events=476 | echo OOF C=0.7252  95% CI [0.7017, 0.7470]
+
+============================================================================================
+[6] SIDE-BY-SIDE: ROW-1 (outpatient) vs FULL COHORT (from CANCER_TRANSFER.log)
+============================================================================================
+  analysis                                         FULL cohort          ROW-1 outpatient
+  non-cancer dev (echo C)                 0.702 (n=3318/285ev)             see [2] above
+  cancer transfer (echo C)                0.704 (n=5293/494ev)             see [3] above
+  (Row-1 values printed in sections [2]-[5]; full-cohort refs: dev 0.702, transfer 0.704, blank 0.685,
+   HFpEF 0.663/191ev, HFrEF 0.733/104ev. Compare event counts -- row-1 is a much smaller, outpatient slice.)
+
+HONEST NOTE: row-1 = index echo outside any recorded inpatient admission (outpatient/pre-admission); the
+48% cannot be perfectly classified as outpatient. Report any <50-event analysis as underpowered (flagged above).
+============================================================================================

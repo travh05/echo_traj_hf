@@ -1,0 +1,42 @@
+==========================================================================================
+CANCER-TRANSFER: develop in NON-CANCER, apply (frozen) to CANCER. 'cancer' removed as a feature.
+Model = lifelines CoxPH penalizer 0.05; features = age, sex, 17 echo-2 measures (NO cancer).
+==========================================================================================
+
+[1] GROUPS (cancer flag = ICD C00-C97/140-208/Z51.11, as in build_cohort.py):
+    NON-CANCER: n=11063 | HF events=1050 (9.49%)
+    CANCER    : n=5293 | HF events=494 (9.33%)
+    (full cohort 16356 / 1544 events; cancer is 32.4% of cohort)
+
+[6] LEAKAGE CHECK: cancer patients in non-cancer TRAIN=0, in non-cancer TEST=0  -> CLEAN
+
+[3] DEVELOPMENT in NON-CANCER (seed-7 70/30): train n=7745 (765 ev) | test n=3318 (285 ev)
+
+  [NON-CANCER held-out test]  n=3318 | events=285 (8.6%)
+    lvef_only            C=0.6017  95% CI [0.5685, 0.6352]   (full-cohort ref 0.5953)
+    clinical_age_sex     C=0.6115  95% CI [0.5792, 0.6467]   (full-cohort ref 0.6276)
+    echo_full_nocancer   C=0.7021  95% CI [0.6706, 0.7302]   (full-cohort ref 0.7313)
+    d(echo_full - LVEF-alone) = +0.1005  95% CI [+0.0674, +0.1332]  (P(d>0)=1.000)
+    d(echo_full - clinical(age/sex)) = +0.0906  95% CI [+0.0574, +0.1277]  (P(d>0)=1.000)
+
+[4] TRANSFER: models FROZEN (fit on non-cancer train) applied UNCHANGED to the ENTIRE cancer subgroup:
+
+  [CANCER subgroup (transferred)]  n=5293 | events=494 (9.3%)
+    lvef_only            C=0.5798  95% CI [0.5534, 0.6073]   (full-cohort ref 0.5953)
+    clinical_age_sex     C=0.5993  95% CI [0.5741, 0.6250]   (full-cohort ref 0.6276)
+    echo_full_nocancer   C=0.7038  95% CI [0.6806, 0.7262]   (full-cohort ref 0.7313)
+    d(echo_full - LVEF-alone) = +0.1240  95% CI [+0.0976, +0.1558]  (P(d>0)=1.000)
+    d(echo_full - clinical(age/sex)) = +0.1045  95% CI [+0.0765, +0.1309]  (P(d>0)=1.000)
+
+[5a] FORECASTING in cancer (transferred echo model), blanking-90 (HF emerges >=3 mo after echo):
+    cancer blanking-90: n=3715 events=249 | transferred echo C=0.6851  95% CI [0.6510, 0.7197]
+
+[5b] HFpEF vs HFrEF among CANCER incident-HF cases (transferred echo model, cause-specific):
+    cancer cases=494 | with echo-LVEF +/-30d of dx: HFpEF=191, HFrEF=104, unclassified=199
+    incident HFpEF (transferred): C=0.6632  95% CI [0.6214, 0.7031]  (events=191)
+    incident HFrEF (transferred): C=0.7325  95% CI [0.6836, 0.7799]  (events=104)
+
+==========================================================================================
+SUMMARY: model developed in NON-CANCER only (cancer never in training; cancer feature removed),
+then applied frozen to the cancer subgroup = external-application (transfer) performance. All numbers above.
+==========================================================================================

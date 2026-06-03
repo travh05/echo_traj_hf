@@ -1,0 +1,15 @@
+==============================================================================
+PROJECT 1  ITEM 4: add structured ECG (pre-index) to the echo HF model
+  P1 cohort n=16356 | with a pre-index ECG (hr present) = 12577 (76.9%) | events=1218 (9.68%)
+  ECG->echo gap (days before index): median 28 (IQR 1-365)
+  held-out 70/30: TRAIN n=8804 (events 853) | TEST n=3773 (events 365)
+
+  HELD-OUT TEST C-index + 95% bootstrap CI (x1000 on 3773 test pts, 365 events):
+    echo_only  C=0.7349  95% CI [0.7081, 0.7594]
+    echo+ecg   C=0.7417  95% CI [0.7158, 0.7659]
+    d(echo+ecg - echo_only) = +0.0068  95% CI [+0.0010, +0.0122]  (P(d>0)=0.992)
+
+  repeated 5-fold CV C-index on the ECG-subset (10 repeats):
+    echo_only  CV C=0.7115 +/- 0.0005  (n=12577, events=1218)
+    echo+ecg   CV C=0.7163 +/- 0.0005  (n=12577, events=1218)
+DONE a4.

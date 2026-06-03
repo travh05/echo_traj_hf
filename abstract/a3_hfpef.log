@@ -1,0 +1,15 @@
+==============================================================================
+PROJECT 1  ITEM 3: HFpEF vs HFrEF among incident-HF cases
+  incident-HF cases total = 1544
+  cases with an echo-LVEF within +/-30d of HF dx = 831 / 1544 (53.8%)
+    -> HFpEF (LVEF>=50) = 540   |   HFrEF (LVEF<50) = 291
+    (no echo in window / no echo = 652 / 61)
+  median LVEF at dx: HFpEF 60 | HFrEF 35
+
+  Cause-specific discrimination of the baseline echo model (clinical+echo-2), OOF on full cohort:
+    incident HFpEF   C-index=0.6728  95% CI [0.6511, 0.6942]  (n=16356, HFpEF events=540)
+    incident HFrEF   C-index=0.7996  95% CI [0.7716, 0.8302]  (n=16356, HFrEF events=291)
+
+  mean model risk (OOF partial hazard): HFpEF cases 1.630 | HFrEF cases 2.828 | non-cases 1.296
+  wrote hf_cases_pef_ref.csv
+DONE a3.

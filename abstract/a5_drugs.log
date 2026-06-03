@@ -1,0 +1,221 @@
+==============================================================================
+PROJECT 1  ITEM 5: cancer/chemo drugs coded in the cancer subgroup
+  cancer-subgroup patients (P1 cohort, ICD-flagged) = 5293
+  scanned 20,292,611 prescription rows; 2,044,566 belong to cancer-subgroup patients (5283 distinct patients had >=1 prescription)
+
+  distinct drug names total = 3856 | flagged antineoplastic/chemo-related = 347
+  cancer-subgroup patients on >=1 flagged antineoplastic = 1974
+
+  --- antineoplastic_cytotoxic (102 drugs) ---
+      DOXOrubicin                                    patients= 599  rx= 2273  (doxorubicin)
+      Etoposide                                      patients= 560  rx= 2148  (etoposide)
+      Cytarabine                                     patients= 489  rx= 1670  (cytarabine)
+      VinCRIStine (Oncovin)                          patients= 476  rx= 1735  (vincristine)
+      CycloPHOSPHAMIDE                               patients= 407  rx= 1217  (cyclophosphamide)
+      Methotrexate Sodium P.F.                       patients= 307  rx= 1107  (methotrexate)
+      Cyclophosphamide                               patients= 287  rx=  765  (cyclophosphamide)
+      Melphalan                                      patients= 273  rx=  312  (melphalan)
+      Hydroxyurea                                    patients= 259  rx= 1407  (hydroxyurea)
+      Fludarabine Phosphate                          patients= 245  rx=  290  (fludarabine)
+      Methotrexate                                   patients= 229  rx= 1178  (methotrexate)
+      CARBOplatin                                    patients= 227  rx=  514  (carboplatin)
+      Ifosfamide                                     patients= 187  rx=  587  (ifosfamide)
+      DAUNOrubicin                                   patients= 184  rx=  235  (daunorubicin)
+      Decitabine                                     patients= 173  rx=  398  (decitabine)
+      Busulfan                                       patients= 169  rx=  350  (busulfan)
+      CycloPHOSphamide                               patients= 166  rx=  479  (cyclophosphamide)
+      CISplatin                                      patients= 118  rx=  288  (cisplatin)
+      PACLItaxel (TaxOL)                             patients= 101  rx=  265  (paclitaxel)
+      Gemcitabine                                    patients=  89  rx=  150  (gemcitabine)
+      Carmustine                                     patients=  86  rx=  101  (carmustine)
+      IDArubicin                                     patients=  81  rx=  117  (idarubicin)
+      Methotrexate Sodium                            patients=  80  rx=  389  (methotrexate)
+      Mitoxantrone                                   patients=  73  rx=   95  (mitoxantrone)
+      Fluorouracil                                   patients=  62  rx=  156  (fluorouracil)
+      OXALIplatin                                    patients=  43  rx=  101  (oxaliplatin)
+      Liposomal DOXOrubicin (Doxil)                  patients=  39  rx=   96  (doxorubicin)
+      Dacarbazine                                    patients=  38  rx=   69  (dacarbazine)
+      VinBLAStine (Velban)                           patients=  35  rx=   57  (vinblastine)
+      VinCRIStine                                    patients=  30  rx=   53  (vincristine)
+      DOCEtaxel (TaxoTERE)                           patients=  29  rx=   66  (docetaxel)
+      Bleomycin                                      patients=  25  rx=   55  (bleomycin)
+      BENDAmustine                                   patients=  24  rx=   34  (bendamustine)
+      Oxaliplatin                                    patients=  23  rx=   28  (oxaliplatin)
+      Liposomal Cytarabine (Depocyt)                 patients=  18  rx=   31  (cytarabine)
+      Idarubicin HCl                                 patients=  17  rx=   20  (idarubicin)
+      Pegaspargase                                   patients=  16  rx=   31  (pegaspargase)
+      CARBOplatin Desensitization                    patients=  16  rx=  134  (carboplatin)
+      Irinotecan                                     patients=  15  rx=   74  (irinotecan)
+      Bleomycin - Test Dose                          patients=  15  rx=   19  (bleomycin)
+
+  --- antineoplastic_targeted_immuno (192 drugs) ---
+      Rituximab                                      patients= 190  rx=  699  (rituximab)
+      Bortezomib                                     patients= 163  rx=  419  (bortezomib)
+      RITUXimab                                      patients=  99  rx=  353  (rituximab)
+      riTUXimab                                      patients=  91  rx=  246  (rituximab)
+      Venetoclax                                     patients=  89  rx=  680  (venetoclax)
+      venetoclax                                     patients=  47  rx=  182  (venetoclax)
+      Tretinoin (ATRA, All-Transretinoic Acid)       patients=  42  rx=   86  (tretinoin)
+      Aldesleukin                                    patients=  42  rx=  121  (aldesleukin)
+      Ruxolitinib                                    patients=  37  rx=  239  (ruxolitinib)
+      ibrutinib                                      patients=  37  rx=  132  (ibrutinib)
+      lenalidomide                                   patients=  36  rx=   65  (lenalidomide)
+      Tretinoin (ATRA-All Transretinoic Acid)        patients=  34  rx=  163  (tretinoin)
+      ruxolitinib                                    patients=  31  rx=  179  (ruxolitinib)
+      DASatinib                                      patients=  28  rx=   95  (dasatinib)
+      Trastuzumab                                    patients=  25  rx=   58  (trastuzumab)
+      Carfilzomib                                    patients=  21  rx=   30  (carfilzomib)
+      riTUXimab-abbs (Truxima)                       patients=  20  rx=   50  (rituximab)
+      Midostaurin                                    patients=  18  rx=   44  (midostaurin)
+      Ibrutinib                                      patients=  18  rx=   38  (ibrutinib)
+      Blinatumomab                                   patients=  18  rx=  117  (blinatumomab)
+      osimertinib                                    patients=  16  rx=   30  (osimertinib)
+      Everolimus                                     patients=  16  rx=   60  (everolimus)
+      pomalidomide                                   patients=  16  rx=   32  (pomalidomide)
+      ponatinib                                      patients=  14  rx=   90  (ponatinib)
+      Lenalidomide                                   patients=  14  rx=   16  (lenalidomide)
+      nilotinib                                      patients=  13  rx=   42  (nilotinib)
+      Arsenic Trioxide                               patients=  12  rx=   58  (arsenic trioxide)
+      INV-Lenalidomide                               patients=  12  rx=   15  (lenalidomide)
+      Peginterferon Alfa-2a                          patients=  11  rx=   21  (interferon alfa)
+      IMatinib Mesylate                              patients=  11  rx=   40  (imatinib)
+      cabozantinib                                   patients=  11  rx=   20  (cabozantinib)
+      midostaurin                                    patients=  11  rx=   19  (midostaurin)
+      Gemtuzumab Ozogamicin                          patients=  10  rx=   17  (gemtuzumab)
+      Dasatinib                                      patients=  10  rx=   44  (dasatinib)
+      *NF* Imatinib Mesylate                         patients=   9  rx=   50  (imatinib)
+      sorafenib                                      patients=   9  rx=   16  (sorafenib)
+      *NF* Sorafenib                                 patients=   9  rx=   18  (sorafenib)
+      Imatinib Mesylate                              patients=   9  rx=   73  (imatinib)
+      Bevacizumab (Avastin)                          patients=   8  rx=    9  (bevacizumab)
+      PONATinib                                      patients=   8  rx=   18  (ponatinib)
+
+  --- hormonal_antineoplastic (38 drugs) ---
+      Octreotide Acetate                             patients= 387  rx= 1216  (octreotide)
+      Megestrol Acetate                              patients=  98  rx=  202  (megestrol)
+      Anastrozole                                    patients=  82  rx=  257  (anastrozole)
+      Leuprolide Acetate                             patients=  67  rx=  163  (leuprolide)
+      Letrozole                                      patients=  67  rx=  163  (letrozole)
+      Tamoxifen Citrate                              patients=  47  rx=  138  (tamoxifen)
+      Exemestane                                     patients=  27  rx=   62  (exemestane)
+      anastrozole                                    patients=  27  rx=   55  (anastrozole)
+      letrozole                                      patients=  23  rx=   42  (letrozole)
+      bicalutamide                                   patients=  18  rx=   26  (bicalutamide)
+      enzalutamide                                   patients=   9  rx=   19  (enzalutamide)
+      abiraterone                                    patients=   8  rx=    9  (abiraterone)
+      Bicalutamide                                   patients=   8  rx=   11  (bicalutamide)
+      exemestane                                     patients=   7  rx=   16  (exemestane)
+      Fulvestrant                                    patients=   5  rx=   13  (fulvestrant)
+      *NF* Bicalutamide                              patients=   3  rx=    3  (bicalutamide)
+      Megestrol                                      patients=   3  rx=    3  (megestrol)
+      Octreotide                                     patients=   1  rx=    1  (octreotide)
+      Octreotide LAR Depot                           patients=   1  rx=    1  (octreotide)
+      *NF* Exemestane                                patients=   1  rx=    1  (exemestane)
+      *NF* Anastrozole                               patients=   1  rx=    2  (anastrozole)
+      Flutamide                                      patients=   1  rx=    1  (flutamide)
+      Fulvestrant (Faslodex)                         patients=   1  rx=    1  (fulvestrant)
+      Enzalutamide                                   patients=   1  rx=    1  (enzalutamide)
+      INV-Letrozole                                  patients=   1  rx=    1  (letrozole)
+      INV-Letrozole  2.5 mg\ 0 mg PO 1X/DAY on Days  patients=   1  rx=    1  (letrozole)
+      abiraterone 1000 mg                            patients=   1  rx=    1  (abiraterone)
+      Zytiga (abiraterone)                           patients=   1  rx=    1  (abiraterone)
+      anastrozole (bulk)                             patients=   1  rx=    1  (anastrozole)
+      Leuprolide                                     patients=   1  rx=    1  (leuprolide)
+      Leuprolide                                     patients=   1  rx=    1  (leuprolide)
+      Leuprolide (3 Month)                           patients=   1  rx=    1  (leuprolide)
+      enzalutamide (Xtandi)                          patients=   1  rx=    1  (enzalutamide)
+      megestrol                                      patients=   1  rx=    1  (megestrol)
+      Abiraterone (Zytiga)                           patients=   1  rx=    1  (abiraterone)
+      octreotide (Sandostatin LAR)                   patients=   1  rx=    1  (octreotide)
+       Enzalutamide (Xtandi)                         patients=   1  rx=    1  (enzalutamide)
+      Casodex (Bicalutamide)                         patients=   1  rx=    1  (bicalutamide)
+
+  --- chemo_supportive (15 drugs) ---
+      Filgrastim                                     patients= 720  rx= 2533  (filgrastim)
+      Filgrastim-sndz                                patients= 607  rx= 2286  (filgrastim)
+      Mesna                                          patients= 488  rx= 1435  (mesna)
+      Leucovorin Calcium                             patients= 249  rx= 2792  (leucovorin)
+      Rasburicase                                    patients= 149  rx=  207  (rasburicase)
+      Filgrastim (Neupogen)                          patients=  25  rx=   39  (filgrastim)
+      Sargramostim                                   patients=  22  rx=   40  (sargramostim)
+      Levoleucovorin                                 patients=  13  rx=   52  (leucovorin)
+      Pegfilgrastim                                  patients=  12  rx=   12  (filgrastim)
+      *NF* Rasburicase                               patients=  11  rx=   19  (rasburicase)
+      Pegfilgrastim Onpro (On Body Injector)         patients=   5  rx=    7  (filgrastim)
+      pegfilgrastim                                  patients=   3  rx=    3  (filgrastim)
+      INV-Filgrastim-sndz                            patients=   2  rx=    2  (filgrastim)
+      Dexrazoxane                                    patients=   2  rx=    3  (dexrazoxane)
+      Pegfilgrastim-cbqv                             patients=   1  rx=    1  (filgrastim)
+
+  NOTE: troponin / BNP / NT-proBNP are LAB markers (labevents), not drugs - none appear here.
+  wrote cancer_subgroup_all_drugs.csv (3856 drugs) and cancer_subgroup_chemo_drugs.csv (347 drugs)
+DONE a5.
+
+==============================================================================
+ITEM 5 (generic rollup): distinct cancer-subgroup patients per GENERIC antineoplastic
+  patients on any ANTHRACYCLINE/anthracenedione (cardiotoxic) = 901
+  patients on any flagged antineoplastic (cytotoxic+targeted+hormonal) = 2534
+
+  --- antineoplastic_cytotoxic (top by distinct patients) ---
+      cyclophosphamide       patients= 793  rx= 2474
+      doxorubicin            patients= 624  rx= 2372
+      etoposide              patients= 560  rx= 2149
+      cytarabine             patients= 496  rx= 1709
+      vincristine            patients= 494  rx= 1791
+      methotrexate           patients= 478  rx= 2675
+      melphalan              patients= 273  rx=  312
+      hydroxyurea            patients= 260  rx= 1415
+      fludarabine            patients= 253  rx=  303
+      carboplatin            patients= 229  rx=  648
+      ifosfamide             patients= 187  rx=  587
+      daunorubicin           patients= 185  rx=  238
+      decitabine             patients= 173  rx=  398
+      busulfan               patients= 169  rx=  350
+      cisplatin              patients= 118  rx=  288
+      paclitaxel             patients= 112  rx=  279
+      idarubicin             patients=  95  rx=  137
+      mitoxantrone           patients=  90  rx=  116
+
+  --- antineoplastic_targeted_immuno (top by distinct patients) ---
+      rituximab              patients= 371  rx= 1468
+      bortezomib             patients= 167  rx=  438
+      venetoclax             patients= 106  rx=  877
+      tretinoin              patients=  90  rx=  329
+      lenalidomide           patients=  61  rx=  111
+      ruxolitinib            patients=  50  rx=  488
+      aldesleukin            patients=  42  rx=  124
+      ibrutinib              patients=  42  rx=  173
+      dasatinib              patients=  39  rx=  148
+      imatinib               patients=  32  rx=  188
+      trastuzumab            patients=  26  rx=   59
+      midostaurin            patients=  23  rx=   68
+      carfilzomib            patients=  21  rx=   30
+      everolimus             patients=  21  rx=   70
+      blinatumomab           patients=  19  rx=  128
+      interferon alfa        patients=  17  rx=   43
+      osimertinib            patients=  17  rx=   36
+      pomalidomide           patients=  16  rx=   34
+
+  --- hormonal_antineoplastic (top by distinct patients) ---
+      octreotide             patients= 387  rx= 1219
+      anastrozole            patients= 100  rx=  315
+      megestrol              patients=  98  rx=  206
+      letrozole              patients=  86  rx=  207
+      leuprolide             patients=  68  rx=  166
+      tamoxifen              patients=  47  rx=  138
+      exemestane             patients=  32  rx=   79
+      bicalutamide           patients=  28  rx=   41
+      enzalutamide           patients=  11  rx=   22
+      abiraterone            patients=  10  rx=   12
+      fulvestrant            patients=   6  rx=   14
+      flutamide              patients=   1  rx=    1
+
+  --- chemo_supportive (top by distinct patients) ---
+      filgrastim             patients=1257  rx= 4883
+      mesna                  patients= 488  rx= 1435
+      leucovorin             patients= 250  rx= 2844
+      rasburicase            patients= 160  rx=  226
+      sargramostim           patients=  22  rx=   40
+      dexrazoxane            patients=   2  rx=    3
+
+  wrote cancer_subgroup_chemo_by_generic.csv
